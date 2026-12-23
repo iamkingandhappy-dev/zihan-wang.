@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Little Travel Universe</title>
+<style>*{box-sizing:border-box}body{background:#f8f4ec;color:#412e24;font:16px/1.7 system-ui;max-width:980px;margin:auto;padding:24px}a{color:#98482d}main{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}canvas{width:100%;border-radius:24px;display:block;touch-action:none;background:#102d45}section,article{padding:16px;background:white;border-radius:14px;margin-bottom:14px}form{display:grid;gap:8px}input,textarea,button{font:inherit;padding:7px 10px;border:1px solid #a4b9ba;border-radius:8px}button{cursor:pointer;background:#f3dfcc;color:inherit}label input,label textarea{width:100%}@media(max-width:680px){main{display:block}}</style>
+<a href="index.html">← 作品集 / Portfolio</a>
+<h1>我的旅行小宇宙<br>My Little Travel Universe</h1>
+<p>拖动地球旋转，点击城市点或时间轴查看日记。示例城市仅供体验。新增日记保存在当前浏览器。<br>Drag to rotate, then select a pin or a timeline entry. Sample entries are fictional. New entries stay in this browser.</p>
+<main><div><canvas width="640" height="580" aria-label="Interactive globe"></canvas><p><button id="left">↶ Rotate left</button> <button id="right">Rotate right ↷</button></p><article id="note" aria-live="polite"></article></div>
+<div><section><h2>时间轴 / Timeline</h2><div id="list"></div></section><section><h2>添加日记 / Add an entry</h2><form>
+<label>城市 / City<input name="city" required maxlength="60"></label>
+<label>日期 / Date<input name="date" type="date" required></label>
+<label>纬度 / Latitude<input name="lat" type="number" step="any" min="-90" max="90" required></label>
+<label>经度 / Longitude<input name="lon" type="number" step="any" min="-180" max="180" required></label>
+<label>日记 / Journal<textarea name="text" required maxlength="700"></textarea></label>
+<button>保存 / Save</button></form></section></div></main>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),rad=Math.PI/180
+const examples=[
+ {city:'东京 Tokyo',lat:35.68,lon:139.69,date:'2025-05-01',text:'示例日记 / Sample · 用相机记录街角的光。'},
+ {city:'上海 Shanghai',lat:31.23,lon:121.47,date:'2025-07-12',text:'示例日记 / Sample · A walk by the water.'},
+ {city:'成都 Chengdu',lat:30.57,lon:104.07,date:'2025-10-03',text:'示例日记 / Sample · 雨后的街道。'}]
+let entries
+try{entries=JSON.parse(localStorage.getItem('zihan-travel'))||[]}catch{entries=[]}
+let angle=-113.62,points=[],drag=null
+function project(lat,lon){
+ const a=(lon+angle)*rad,b=lat*rad
+ return [320+235*Math.cos(b)*Math.sin(a),290-235*Math.sin(b),Math.cos(b)*Math.cos(a)]
+}
+function draw(){
+ ctx.clearRect(0,0,640,580);ctx.beginPath();ctx.arc(320,290,235,0,Math.PI*2)
+ const g=ctx.createRadialGradient(245,165,10,320,290,235);g.addColorStop(0,'#386f91');g.addColorStop(1,'#163750')
+ ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#8bb8bf70';ctx.lineWidth=1
+ function trace(coords){ctx.beginPath();let started=false
+ for(const [lat,lon] of coords){const [x,y,z]=project(lat,lon)
+ if(z<0){started=false;continue} if(started)ctx.lineTo(x,y);else ctx.moveTo(x,y);started=true}ctx.stroke()}
+ for(let lat=-75;lat<=75;lat+=15)trace(Array.from({length:361},(_,i)=>[lat,i-180]))
+ for(let lon=-180;lon<180;lon+=15)trace(Array.from({length:181},(_,i)=>[i-90,lon]))
+ points=[...examples,...entries].map(v=>({v,p:project(v.lat,v.lon)})).filter(o=>o.p[2]>=0)
+ for(const {p:[x,y],v} of points){ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fillStyle=examples.includes(v)?'#ffd39b':'#b2ebd6';ctx.fill()}
+}
+function show(v){angle=-v.lon;draw();document.querySelector('#note').textContent=v.city+' · '+v.date+' — '+v.text}
+function refresh(){
+ const list=document.querySelector('#list');list.replaceChildren()
+ for(const v of [...examples,...entries].sort((a,b)=>b.date.localeCompare(a.date))){
+ const btn=document.createElement('button');btn.textContent=v.date+' · '+v.city;btn.onclick=()=>show(v);list.append(btn,document.createElement('br'))}
+}
+canvas.onpointerdown=e=>{drag={x:e.clientX,origin:e.clientX};canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{if(drag){angle+=(e.clientX-drag.x)*.55;drag.x=e.clientX;draw()}}
+canvas.onpointercancel=()=>drag=null
+canvas.onpointerup=e=>{if(drag&&Math.abs(e.clientX-drag.origin)<5){const r=canvas.getBoundingClientRect();const x=(e.clientX-r.left)*640/r.width,y=(e.clientY-r.top)*580/r.height
+ const pin=points.map(o=>({...o,d:Math.hypot(x-o.p[0],y-o.p[1])})).sort((a,b)=>a.d-b.d)[0];if(pin&&pin.d<16)show(pin.v)}drag=null}
+document.querySelector('#left').onclick=()=>{angle-=25;draw()}
+document.querySelector('#right').onclick=()=>{angle+=25;draw()}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));const updated=[...entries,v];try{localStorage.setItem('zihan-travel',JSON.stringify(updated))}catch{document.querySelector('#note').textContent='保存失败 / Storage unavailable';return}entries=updated;e.target.reset();refresh();show(v)}
+refresh();show(examples[0])
+</script>
+<script>
+const english=new URLSearchParams(location.search).get('lang')==='en'
+document.documentElement.lang=english?'en':'zh-CN'
+const back=document.querySelector('a')
+back.href='index.html?lang='+(english?'en':'zh')+'#portfolio'
+back.textContent=english?'← Portfolio':'← 个人作品'
+document.querySelector('h1').textContent=english?'My Little Travel Universe':'我的旅行小宇宙'
+document.querySelector('p').textContent=english?'Rotate the globe, choose a city and read its entry. Preset cities are examples. Entries you add stay in this browser.':'拖动地球旋转，点击城市或时间轴查看日记。预置城市是示例，新增日记保存在当前浏览器。'
+document.querySelectorAll('h2, label, form button').forEach(item=>{
+ const text=item.firstChild
+ text.nodeValue=text.nodeValue.split(' / ')[english?1:0]
+})
+document.querySelector('#left').textContent=english?'↶ Left':'↶ 左转'
+document.querySelector('#right').textContent=english?'Right ↷':'右转 ↷'
+const captions=english?['Street corners in the morning light.','A walk by the water.','Streets after the rain.']:['街角的晨光。','沿着水边散步。','雨后的街道。']
+examples.forEach((entry,index)=>{
+ entry.city=entry.city.split(' ')[english?1:0]
+ entry.text=(english?'Sample · ':'示例 · ')+captions[index]
+})
+refresh()
+show(examples[0])
+</script></html>

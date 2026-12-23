@@ -1,0 +1,229 @@
+<!doctype html><html lang="zh-CN" data-language="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>王紫涵 · Wang Zihan | Portfolio</title>
+<style>:root{--ink:#3e2a20;--text:#5c493f;--clay:#9f492c;--line:#e9ded0;--cream:#f8f4ec;--paper:#fffdf9;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+html[data-language=zh] .en,html[data-language=en] .zh{display:none}
+body{margin:0;background:var(--cream);color:var(--text);font:16px/1.82 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--clay);text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+button{color:inherit;font:inherit;cursor:pointer;border:0;padding:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid #c67d55;outline-offset:3px}
+header{background:#f8f4ecf5;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+header>div,main,footer{width:min(1180px,91%);margin:auto}
+header>div,nav,.row,.actions,.tags,.byline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header>div{min-height:78px;gap:32px}
+nav{margin-left:auto;gap:clamp(14px,2vw,32px);font-size:14px}
+nav a{padding:6px 0;color:var(--text);font-weight:500}
+nav a.active,nav a:hover{color:var(--clay);text-decoration:underline;text-underline-offset:9px}
+.mark{font:italic bold 25px Georgia;color:var(--ink);letter-spacing:-1px}
+.mark b{color:var(--clay);font:24px Georgia}
+#language{font-size:14px;border:1px solid #d9cbbb;padding:5px 13px;border-radius:40px;white-space:nowrap}
+#language b{color:var(--clay)}
+#menu{display:none}
+main{padding-top:42px}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{color:var(--ink);line-height:1.35}
+h1,h2{font-family:var(--serif)}
+h1{font-size:clamp(32px,3.6vw,48px);letter-spacing:-.03em}
+h2{font-size:clamp(28px,3vw,38px);letter-spacing:-.02em}
+h3{font-size:21px}
+p+p{margin-top:14px}
+small,time{font-size:13px;color:#835440}
+section{margin-bottom:72px}
+section>h2{margin:0 0 24px}
+#about,.cols,.projects,.gallery,.bio{display:grid;gap:22px;grid-template-columns:1fr 1fr}
+#about{grid-template-columns:1.09fr 1fr;align-items:stretch}
+article,.profile,.letter,.contact{background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:clamp(23px,2.6vw,36px);min-width:0;box-shadow:0 6px 20px #54371604}
+.profile{display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.bio{grid-template-columns:42% 1fr;align-items:center;gap:clamp(16px,2vw,30px)}
+.portrait{display:block;position:relative;overflow:hidden;border-radius:110px 110px 20px 20px;width:100%;background:#e6d4b9;aspect-ratio:4/5}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait i{position:absolute;bottom:10px;right:10px;color:#553522;background:#fffaf1e8;width:34px;height:34px;line-height:33px;border-radius:50%;font-style:normal;font-size:21px}
+.byline{font:italic 21px var(--serif);color:var(--clay);margin:4px 0 17px}
+.bio p{font-size:15px;line-height:1.65;margin-top:6px}
+.bio small{display:block;margin:5px 0}
+.profile .email{display:inline-block;font-size:14px;margin-top:8px}
+.aboutText{border-top:1px solid var(--line);padding-top:22px}
+.aboutText h3{font-size:18px;margin-bottom:10px}
+.tags{gap:7px;margin-top:14px}
+.tag{border-radius:9px;background:#f5eee4;color:#70503e;display:inline-block;font-size:13px;padding:3px 10px}
+.tag:nth-child(2n){background:#edf1e7;color:#4e6245}
+.letter{background:#f7e9da;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.letter h2{margin-bottom:20px}
+.letter .stamp{position:absolute;right:34px;top:28px;transform:rotate(10deg);color:#b16b46;font-size:34px;line-height:1}
+.letter p{line-height:1.86}
+.signature{align-self:flex-end;font:italic 25px var(--serif);color:#854734;margin:18px 4px}
+.actions{gap:10px;margin-top:12px}
+.pill{background:#fffaf4;color:var(--clay);padding:10px 19px;border-radius:30px;border:1px solid #d8b7a4;font-size:15px;font-weight:600;transition:transform .2s;display:inline-block}
+.actions a:first-child{background:var(--clay);color:white;border-color:var(--clay)}
+.pill:hover{transform:translateY(-2px);text-decoration:none}
+.row{justify-content:space-between;gap:8px;margin-bottom:14px}
+article h3{margin-bottom:12px}
+article p{font-size:15px}
+.event{width:100%;display:block;max-height:245px;object-fit:cover;border-radius:14px;margin-top:20px}
+.stack{display:grid;gap:18px}
+.metric{font-weight:bold;color:var(--clay);font-size:17px}
+.projects,.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+.project{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.project:hover{transform:translateY(-4px);box-shadow:0 12px 27px #61492c0d}
+.project .copy{padding:22px;display:flex;flex-direction:column;flex:1}
+.cover{aspect-ratio:2.1;position:relative;overflow:hidden;display:grid;place-items:center;background:#efe3d1}
+.cover img{width:100%;height:100%;position:absolute;object-fit:cover}
+.cover.air img{object-position:50% 33%}
+.cover.account img{object-position:50% 8%}
+.cover.movie img{object-position:center}
+.cover.chart{background:#e2e9d8}
+.bars{display:flex;align-items:end;gap:9px;height:60%;width:65%;border-bottom:1px solid #6d8064}
+.bars i{flex:1;background:#70896b;border-radius:6px 6px 0 0}
+.bars i:nth-child(even){background:#a5b496}
+.cover.database{background:#e6d6c9}
+.cover.database code{color:#fff4dc;background:#4b382e;border-radius:13px;width:75%;padding:16px;font-size:14px;line-height:1.6}
+.cover.world{background:#1a3847;color:#d4ece6}
+.orb{border:1px solid #b0c8c3;border-radius:100%;width:120px;aspect-ratio:1;position:relative;background:radial-gradient(circle at 35% 35%,#51819a,#18364d)}
+.orb i{border:1px solid #a0bdb994;position:absolute;border-radius:50%;inset:0 26%}
+.orb i+i{inset:28% 0}
+.orb:after{content:'✦';position:absolute;top:18%;right:24%;color:#ffda91}
+.project .tags{margin-bottom:16px}
+.more{margin-top:auto;text-align:left;color:var(--clay);font-size:15px;font-weight:bold}
+.more:hover{text-decoration:underline}
+details{margin-top:15px}
+summary{cursor:pointer;color:var(--clay);font-weight:600}
+details p{margin-top:12px}
+.skills{padding:0;list-style:none;margin:0}
+.skills li{display:grid;grid-template-columns:115px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.skills li:last-child{border:0}
+.skills b{color:var(--ink)}
+.gallery{margin-top:22px}
+.gallery button{display:block;min-width:0}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block;transition:filter .2s}
+.gallery button:hover img{filter:brightness(1.08)}
+.gallery span{display:block;text-align:left;margin-top:7px;font-family:var(--serif)}
+.gallery .en,.gallery .zh{margin:0}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#f4e5d5}
+.contact h2{margin-bottom:10px}
+.contact>a{font-size:17px}
+footer{padding:0 0 34px;color:#826958}
+dialog{padding:26px;width:min(650px,92%);max-height:90dvh;border-radius:18px;background:var(--paper);border:none;color:var(--text)}
+dialog::backdrop{background:#21140eb8}
+dialog h3{margin:5px 38px 18px 0}
+dialog img,dialog video{display:block;max-width:100%;max-height:68vh;margin:15px auto;object-fit:contain;border-radius:9px}
+dialog pre{white-space:pre-wrap;background:#f3ecdf;padding:15px;border-radius:12px}
+.close{position:sticky;float:right;top:0;border-radius:50%;background:#f2e6d8;width:35px;height:35px;font-size:24px;line-height:1;z-index:2}
+@media(max-width:1000px){header>div{gap:15px}#about{grid-template-columns:1fr 1fr}.bio{grid-template-columns:36% 1fr}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.bio p{font-size:14px}.letter .stamp{display:none}}
+@media(max-width:890px){#menu{display:block;font-size:21px}#language{margin-left:auto}nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:20px 5%;background:var(--paper);box-shadow:0 14px 16px #0001}nav.open{display:grid;grid-template-columns:1fr 1fr}#about,.cols{grid-template-columns:1fr}.bio{grid-template-columns:min(35%,195px) 1fr}.profile{gap:18px}header>div{min-height:64px}main{padding-top:22px}section{margin-bottom:44px}.contact{align-items:flex-start;flex-direction:column}}
+@media(max-width:570px){body{font-size:15px}.projects{grid-template-columns:1fr}.gallery{gap:8px}.gallery img{border-radius:10px}.gallery span{font-size:12px}article,.profile,.letter,.contact{padding:19px;border-radius:18px}.project{padding:0}.pill{padding:9px 14px;font-size:14px}.bio{gap:13px}.byline{font-size:17px;margin-bottom:10px}.bio small,.bio .email{font-size:12px}.skills li{grid-template-columns:85px 1fr}.letter .stamp{display:block}h1{font-size:29px}.mark{font-size:23px}.cover.database code{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.actions>span{display:contents}
+.actions>a.pill{background:#fffaf4;color:var(--clay);border-color:#d8b7a4}
+.audience{aspect-ratio:1/1.14;overflow:hidden}
+.audience img{width:100%;max-height:none;margin:0}
+.cover.account img{object-position:50% 30%}
+.gallery button>.zh,.gallery button>.en{margin-top:6px}
+
+.sqlcard{display:flex;flex-direction:column;align-items:flex-start;gap:15px}
+.sqlcard h3{margin:0}
+.sqlcard .pill{margin-top:auto}
+.sqlchart{width:100%;background:#f8f3eb;border-radius:16px;padding:18px;min-height:206px}
+.sqlchart strong{font-size:14px}
+.barline{display:grid;grid-template-columns:6.2em 1fr 4.3em;align-items:center;gap:8px;margin:10px 0 0;font-size:13px}
+.barline b{text-align:right;font-variant-numeric:tabular-nums}
+.barline div{background:#ebe2d6;height:10px;border-radius:6px}
+.barline i{display:block;height:100%;background:#b46342;border-radius:6px}
+.sqlcard+article i{background:#788760}
+@media(max-width:570px){.sqlchart{padding:12px;min-height:0}.barline{font-size:12px;gap:4px}}
+
+.proofs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 9px}
+.proof{text-align:left;color:var(--clay);font-size:13px;font-weight:600;min-width:0}
+.frame{display:block;position:relative;overflow:hidden;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:6px;aspect-ratio:1.65}
+.frame img{width:100%;height:auto;position:absolute;left:0;top:0;margin:0;max-height:none;border-radius:0}
+.frame.account img{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 11%,28% 11%,28% 13.5%,50% 13.5%,50% 11%,0 11%)}
+.frame.audience img{top:-62%}
+.proof:hover .frame{border-color:#a75c36}
+.context{font-size:13px;color:#725b4b}
+dialog .frame{margin-top:45px}
+dialog .frame.account{aspect-ratio:1.4}
+dialog .frame.audience{aspect-ratio:1/1.16}
+dialog .frame.audience img{top:0}
+.hobby{display:grid;grid-template-columns:1fr 126px;align-items:center;gap:20px}
+.miniGallery button{width:100%;font:13px/1.45 var(--serif);color:var(--text);cursor:zoom-in}
+.miniGallery img{display:block;width:100%;height:153px;object-fit:cover;border-radius:13px;margin-bottom:6px}
+.switch{display:flex;align-items:center;gap:12px;margin-top:15px;color:var(--clay);font-size:13px}
+.switch button{background:#f5ede4;border-radius:50%;width:34px;height:34px;font-size:17px}
+.switch button:hover{color:#fff;background:var(--clay)}
+#work .event{max-height:none}
+@media(max-width:550px){.hobby{grid-template-columns:1fr 90px;gap:12px}.miniGallery img{height:128px}.switch{gap:7px}.proofs{gap:8px}}
+</style></head><body><header><div><a class="mark" href="#about">Zihan <b>✳</b></a><nav><a href="#about"><span class="zh">关于我</span><span class="en" lang="en">About</span></a><a href="#work"><span class="zh">工作经历</span><span class="en" lang="en">Work</span></a><a href="#academic"><span class="zh">学术经历</span><span class="en" lang="en">Academic</span></a><a href="#portfolio"><span class="zh">个人作品</span><span class="en" lang="en">Portfolio</span></a><a href="#skills"><span class="zh">技能与爱好</span><span class="en" lang="en">Skills & Hobbies</span></a><a href="#contact"><span class="zh">联系我</span><span class="en" lang="en">Contact</span></a></nav><button id="language"><span class="zh"><b>中</b> / EN</span><span class="en" lang="en">中 / <b>EN</b></span></button><button id="menu" aria-expanded="false" aria-label="菜单 / Menu">☰</button></div></header><main><section id="about"><div class="profile"><div class="bio"><button class="portrait" aria-label="切换照片 / Switch portrait"><img src="assets/rose.webp" alt="王紫涵 / Wang Zihan"><i aria-hidden="true">⇄</i></button><div><h1><span class="zh">王紫涵</span><span class="en" lang="en">Wang Zihan</span></h1><div class="byline"><span class="zh">Wang Zihan</span><span class="en" lang="en">王紫涵</span></div><p><span class="zh">河南师范大学 · 本科在读</span><span class="en" lang="en">Henan Normal University · Undergraduate</span></p><small>2024.09 – 2028.06 <span class="zh">预计毕业</span><span class="en" lang="en">(expected)</span></small><p><span class="zh">环境工程 + 信息与计算科学<br>双学位培养</span><span class="en" lang="en">Dual degree in Environmental Engineering and Information and Computing Science</span></p><a class="email" href="mailto:3498253639@qq.com">3498253639@qq.com</a></div></div><div class="aboutText"><h3><span class="zh">为什么选择运营与数据分析？</span><span class="en" lang="en">Why operations and analytics?</span></h3><p><span class="zh">学环境工程时，我需要理解监测数据是怎么来的。学信息与计算科学时，我开始用数据库和代码整理它们。运营小红书又让我看到，数字背后还有读者的具体问题。</span><span class="en" lang="en">Environmental engineering taught me to ask how measurements were taken. Computing gave me ways to organize them. Running a Xiaohongshu account taught me to look for the reader’s question behind the numbers.</span></p><p><span class="zh">我想从数据清洗、台账和报表做起，参与数据运营、ESG 信息核对或 IT 应用支持，也关注商业分析助理和内容运营岗位。</span><span class="en" lang="en">I’m interested in data operations, ESG reporting and IT application support, starting with data cleaning and regular reports. I’m also open to business analysis assistant and content operations roles.</span></p></div><div><p><span class="zh">兴趣 · 数据分析、环境信息化、内容运营、摄影与健身</span><span class="en" lang="en">Interests · Analytics, environmental information systems, content, photography and fitness</span></p><div class="tags"><span class="tag"><span class="zh">系统学习 SQL 中</span><span class="en" lang="en">Learning SQL</span></span><span class="tag"><span class="zh">可长期实习</span><span class="en" lang="en">Long-term availability</span></span><span class="tag">CET-6</span><span class="tag"><span class="zh">愿意从基础做起</span><span class="en" lang="en">Hands-on learner</span></span></div></div></div><article class="letter"><div class="stamp" aria-hidden="true">✉</div><h2><span class="zh">求职信</span><span class="en" lang="en">Cover Letter</span></h2><p><span class="zh">招聘团队，您好！</span><span class="en" lang="en">Dear hiring team,</span></p><p><span class="zh">我是王紫涵，正在河南师范大学攻读环境工程与信息与计算科学双学位。我希望找到一份与数据分析、数据运营、ESG 数据或 IT 应用支持相关的实习。</span><span class="en" lang="en">I’m Wang Zihan, a dual-degree student in Environmental Engineering and Information and Computing Science at Henan Normal University. I’m looking for an internship in data analytics, operations, ESG data or IT application support.</span></p><p><span class="zh">做空气质量分析时，我用 Pandas 和 NumPy 处理缺失值，再用 Matplotlib 看季节变化。做碳排放模拟盘查时，我用 Excel 的 VLOOKUP 匹配排放因子，用数据透视表汇总各车间的用量。我也在系统学习 SQL。</span><span class="en" lang="en">For an air quality project, I used pandas and NumPy to handle missing values and Matplotlib to explore seasonal patterns. I also built a simulated carbon dashboard in Excel using VLOOKUP and PivotTables. I’m currently studying SQL.</span></p><p><span class="zh">我在小红书发布了 60 余篇笔记，有 426 名粉丝，累计获赞与收藏 1.2 万余次。比起只看一篇笔记的点击量，我更喜欢翻一翻评论，看看读者在哪一步遇到了困难。</span><span class="en" lang="en">I’ve published 60+ Xiaohongshu posts, reaching 426 followers and over 12,000 combined likes and saves. I read the comments alongside the click data to see which steps readers found difficult.</span></p><p><span class="zh">我能静下心核对记录，遇到不清楚的口径也愿意主动请教。2027 年 1 月上旬到 8 月，我可以从维护台账、更新报表和跟进系统使用问题做起。期待有机会和您聊聊。</span><span class="en" lang="en">I’m comfortable checking individual records and asking colleagues to clarify unfamiliar definitions. From early January through August 2027, I’d be glad to maintain logs, update reports and follow up on software issues. Thank you for your time.</span></p><div class="signature">Wang Zihan</div><div class="actions"><span class="zh"><a class="pill" href="assets/Wang-Zihan-CN.pdf" target="_blank" rel="noopener">查看个人简历 ↗</a></span><span class="en" lang="en"><a class="pill" href="assets/Wang-Zihan-EN.pdf" target="_blank" rel="noopener">View résumé ↗</a></span><a class="pill" href="mailto:3498253639@qq.com"><span class="zh">发送邮件 ↗</span><span class="en" lang="en">Send email ↗</span></a></div></article></section><section id="work"><h2><span class="zh">工作经历</span><span class="en" lang="en">Work</span></h2><div class="cols"><div><div class="row"><span class="zh">校内</span><span class="en" lang="en">On campus</span></div><article><h3><span class="zh">河南师范大学环境学院 · 创新实践部负责人</span><span class="en" lang="en">Innovation and Practice Department Lead, School of Environment</span></h3><time>2025.03 – 2026.03</time><p><span class="zh">统筹“挑战杯”等赛事的宣传、报名和现场执行，协调多个部门，对接指导老师及赞助方。</span><span class="en" lang="en">Coordinated publicity, registrations and on-site delivery for the Challenge Cup and other competitions with student teams, advisers and sponsors.</span></p><p><span class="zh">用 Excel 建立活动台账，逐项核对 200 余人次参与记录，整理汇报材料并支持活动复盘。</span><span class="en" lang="en">Built an Excel tracker, checked over 200 participation records and prepared materials for post-event reviews.</span></p><button data-photo="event"><img class="event" src="assets/event.webp" alt="活动现场 / Campus event" loading="lazy"></button></article></div><div><div class="row"><span class="zh">校外</span><span class="en" lang="en">Off campus</span></div><div class="stack"><article><h3><span class="zh">小红书博主 · 升学与求职</span><span class="en" lang="en">Xiaohongshu creator · Education and careers</span></h3><p class="metric"><span class="zh">60 余篇笔记 · 426 粉丝 · 1.2 万+ 赞藏</span><span class="en" lang="en">60+ posts · 426 followers · 12k+ likes and saves</span></p><p><span class="zh">独立完成选题、文案、封面、发布与互动。围绕“硕士溢价”“社会化程度”等话题，结合点击率、赞藏表现和评论问题调整内容。</span><span class="en" lang="en">Managed topics, copy, covers, publication and reader replies. Used clicks, saves and comments to refine posts about graduate degrees and workplace readiness.</span></p><div class="proofs"><button data-photo="account" class="proof"><span class="frame account"><img src="assets/account.webp" alt="账号主页 / Account snapshot" loading="lazy"></span><span class="zh">账号主页 ↗</span><span class="en" lang="en">Account snapshot ↗</span></button><button data-photo="audience" class="proof"><span class="frame audience"><img src="assets/audience.webp" alt="粉丝画像 / Audience insights" loading="lazy"></span><span class="zh">粉丝画像 ↗</span><span class="en" lang="en">Audience insights ↗</span></button></div><p class="context"><span class="zh">截图时有 421 名粉丝。女性占 84%，年龄主要集中在 18–24 岁。</span><span class="en" lang="en">At the time of the snapshot, the account had 421 followers. Women accounted for 84% of followers, and the largest age group was 18–24.</span></p></article><article><h3><span class="zh">初高中理科一对一家教</span><span class="en" lang="en">One-to-one science tutor</span></h3><time>2025.12 – 2026.12</time><p><span class="zh">根据三名学生各自的错题和成绩制定阶段目标，定期向家长沟通进度。三名学生的成绩均有提升。</span><span class="en" lang="en">Designed individual milestones for three students, reviewed errors and scores, and discussed progress with parents. All three improved their grades.</span></p></article></div></div></div></section><section id="academic"><h2><span class="zh">学术经历</span><span class="en" lang="en">Academic</span></h2><div class="cols"><article><h3><span class="zh">再生多孔膜的靶向功能化</span><span class="en" lang="en">Functionalizing regenerated porous membranes</span></h3><small>Journal of Membrane Science · 126432</small><p><span class="zh">第五作者，正式版已上线。研究关注废旧反渗透膜再生后如何改善分离性能。我参与膜制备、改性与表征，通过通量和截留测试对比实验数据。BSA 截留率从 83.9% 升至 95.8%。</span><span class="en" lang="en">Fifth author, published online. We studied how to improve separation after regenerating used reverse osmosis membranes. I prepared, modified and characterized membranes and measured flux and rejection. BSA rejection increased from 83.9% to 95.8%.</span></p><details><summary><span class="zh">论文题目与上线通知</span><span class="en" lang="en">Article title and publication notice</span></summary><p><i>Targeted functionalization of regenerated porous membranes via precision interface regulation strategy</i></p><button class="more" data-photo="paper"><span class="zh">查看 Elsevier 通知 ↗</span><span class="en" lang="en">View Elsevier notice ↗</span></button></details></article><article><h3><span class="zh">返膜灵医</span><span class="en" lang="en">返膜灵医 · Membrane regeneration</span></h3><p><span class="zh">“挑战杯”项目负责人</span><span class="en" lang="en">Project lead · Challenge Cup</span></p><p><span class="zh">从环境工程的专业训练出发，我关注废旧膜材料的再利用，也关心如何把实验指标解释给不同专业背景的同学。</span><span class="en" lang="en">My environmental engineering studies led me to explore reuse of spent membranes and how to explain experimental measures to students from other fields.</span></p></article></div></section><section id="portfolio"><h2><span class="zh">个人作品</span><span class="en" lang="en">Portfolio</span></h2><div class="cols"><article class="sqlcard"><small>SQL　/　<span class="zh">模拟数据</span><span class="en" lang="en">Simulated data</span></small><h3><span class="zh">电商销售与复购分析</span><span class="en" lang="en">E-commerce sales and repeat purchases</span></h3><div class="sqlchart"><strong><span class="zh">商品类别销售额（元）</span><span class="en" lang="en">Sales by category (CNY)</span></strong><div class="barline"><span><span class="zh">数码产品</span><span class="en" lang="en">Electronics</span></span><div><i style="width:100.00%"></i></div><b>3,331</b></div><div class="barline"><span><span class="zh">运动户外</span><span class="en" lang="en">Sports</span></span><div><i style="width:67.28%"></i></div><b>2,241</b></div><div class="barline"><span><span class="zh">美妆个护</span><span class="en" lang="en">Beauty</span></span><div><i style="width:50.08%"></i></div><b>1,668</b></div><div class="barline"><span><span class="zh">生活用品</span><span class="en" lang="en">Household</span></span><div><i style="width:41.40%"></i></div><b>1,379</b></div></div><p><span class="zh">18 笔已完成订单共计 8,619 元，客单价 478.83 元。10 位买家中有 6 位下单至少两次。</span><span class="en" lang="en">18 completed orders generated CNY 8,619 in sales, averaging CNY 478.83 per order. Six of ten buyers ordered at least twice.</span></p><a class="pill" download href="Ecommerce-SQL.zip"><span class="zh">下载项目资料 ↓</span><span class="en" lang="en">Download project ↓</span></a></article><article class="sqlcard"><small>SQL　/　<span class="zh">模拟数据</span><span class="en" lang="en">Simulated data</span></small><h3><span class="zh">App 用户增长与留存分析</span><span class="en" lang="en">App growth and retention</span></h3><div class="sqlchart"><strong><span class="zh">各渠道付费转化率</span><span class="en" lang="en">Payer conversion by channel</span></strong><div class="barline"><span><span class="zh">社交推荐</span><span class="en" lang="en">Referrals</span></span><div><i style="width:100.00%"></i></div><b>31.75%</b></div><div class="barline"><span><span class="zh">信息流广告</span><span class="en" lang="en">In-feed ads</span></span><div><i style="width:70.58%"></i></div><b>22.41%</b></div><div class="barline"><span><span class="zh">自然流量</span><span class="en" lang="en">Organic</span></span><div><i style="width:69.39%"></i></div><b>22.03%</b></div></div><p><span class="zh">按首次打开日期分析次日、7 日和 30 日留存。社交推荐渠道的 63 名注册用户中，20 人完成付费，付费转化率最高。</span><span class="en" lang="en">Tracked day 1, 7 and 30 retention by first-open date. Social referrals had the highest payment rate, with 20 paying users out of 63 registrations.</span></p><a class="pill" download href="Growth-Retention-SQL.zip"><span class="zh">下载项目资料 ↓</span><span class="en" lang="en">Download project ↓</span></a></article></div></section><section id="skills"><h2><span class="zh">技能与爱好</span><span class="en" lang="en">Skills & Hobbies</span></h2><div class="cols"><article><ul class="skills"><li><b>Python</b><div><span class="zh">Pandas、NumPy 数据清洗，Matplotlib 可视化</span><span class="en" lang="en">Cleaning with pandas and NumPy, visualization with Matplotlib</span></div></li><li><b>Excel</b><div><span class="zh">透视表、VLOOKUP、条件格式与动态看板</span><span class="en" lang="en">PivotTables, VLOOKUP, conditional formatting and dashboards</span></div></li><li><b>SQL</b><div><span class="zh">SELECT、WHERE、GROUP BY，正在系统学习</span><span class="en" lang="en">SELECT, WHERE and GROUP BY, currently studying further</span></div></li><li><b>English</b><div><span class="zh">CET-6，英文文档阅读与邮件写作</span><span class="en" lang="en">CET-6, technical reading and email writing</span></div></li><li><b><span class="zh">内容运营</span><span class="en" lang="en">Content</span></b><div><span class="zh">选题、封面与标题迭代、数据复盘和评论互动</span><span class="en" lang="en">Topics, covers, headlines, metrics and replies</span></div></li></ul></article><div class="stack"><article class="hobby"><div><h3><span class="zh">摄影</span><span class="en" lang="en">Photography</span></h3><p><span class="zh">我喜欢拍城市、日常光线和人物抓拍。拍照让我更留心画面里的细节，也帮我判断一张封面该把视线引向哪里。</span><span class="en" lang="en">I photograph city scenes, everyday light and candid portraits. When designing covers, I use the same attention to detail to guide a reader’s eye.</span></p><div class="switch"><button aria-label="上一张 / Previous" id="prev">←</button><output id="count">1 / 3</output><button aria-label="下一张 / Next" id="next">→</button></div></div><div class="miniGallery" aria-live="polite"><button data-photo="night"><img class="" src="assets/night.webp" alt="灯下的雪 / Snow in the light" loading="lazy"><span class="zh">灯下的雪</span><span class="en" lang="en">Snow in the light</span></button><button hidden data-photo="gulls"><img class="" src="assets/gulls.webp" alt="掠过海面 / Over the waves" loading="lazy"><span class="zh">掠过海面</span><span class="en" lang="en">Over the waves</span></button><button hidden data-photo="dusk"><img class="" src="assets/dusk.webp" alt="蓝调时刻 / Blue hour" loading="lazy"><span class="zh">蓝调时刻</span><span class="en" lang="en">Blue hour</span></button></div></article><article><h3><span class="zh">健身</span><span class="en" lang="en">Fitness</span></h3><p><span class="zh">我把力量训练和有氧穿插在一周里。规律运动让我在课程和工作忙起来时也能保持精力。</span><span class="en" lang="en">I alternate strength training and cardio during the week to keep my energy steady through busy periods.</span></p></article></div></div></section><section id="contact" class="contact"><div><h2><span class="zh">联系我</span><span class="en" lang="en">Contact me</span></h2><a href="mailto:3498253639@qq.com">3498253639@qq.com</a></div><div class="actions"><span class="zh"><a class="pill" href="assets/Wang-Zihan-CN.pdf" target="_blank" rel="noopener">查看个人简历 ↗</a></span><span class="en" lang="en"><a class="pill" href="assets/Wang-Zihan-EN.pdf" target="_blank" rel="noopener">View résumé ↗</a></span><a class="pill" href="mailto:3498253639@qq.com"><span class="zh">发送邮件 ↗</span><span class="en" lang="en">Send email ↗</span></a></div></section></main><footer>© Wang Zihan　<a href="#about">↑ <span class="zh">回到顶部</span><span class="en" lang="en">Back to top</span></a></footer><dialog><button class="close" aria-label="关闭 / Close">×</button><div id="content"></div></dialog><script>const root = document.documentElement
+const select = selector => document.querySelector(selector)
+const nav = select('nav')
+const menu = select('#menu')
+const dialog = select('dialog')
+const content = select('#content')
+function changeLanguage(language) {
+  const english = language === 'en'
+  const visible = Array.from(document.querySelectorAll('section')).filter(s => s.getBoundingClientRect().top <= 120).pop()
+  const offset = visible?.getBoundingClientRect().top
+  root.dataset.language = language
+  root.lang = english ? 'en' : 'zh-CN'
+  document.title = english ? 'Wang Zihan | Portfolio' : '王紫涵 · 个人作品集'
+  if (visible && scrollY > 50) window.scrollBy({top:visible.getBoundingClientRect().top-offset,behavior:'instant'})
+}
+changeLanguage(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh')
+select('#language').onclick = () => changeLanguage(root.dataset.language === 'zh' ? 'en' : 'zh')
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open))
+  nav.classList.toggle('open',open)
+}
+menu.onclick = () => setMenu(!nav.classList.contains('open'))
+nav.onclick = () => setMenu(false)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)})
+select('.portrait').onclick = () => {
+  const pic = select('.portrait img')
+  pic.src = pic.src.endsWith('rose.webp') ? 'assets/portrait.webp' : 'assets/rose.webp'
+}
+for (const trigger of document.querySelectorAll('[data-open],[data-photo]')) {
+  trigger.onclick = () => {
+    content.replaceChildren()
+    if(trigger.dataset.photo) {
+      const pic = new Image()
+      pic.src = 'assets/' + trigger.dataset.photo + '.webp'
+      pic.alt = trigger.querySelector('img')?.alt || trigger.textContent
+      const frame=trigger.querySelector('.frame')
+      if(frame){
+        const preview=frame.cloneNode(false)
+        preview.append(pic)
+        content.append(preview,document.querySelector('.context').cloneNode(true))
+      }else content.append(pic)
+    } else {
+      const project=trigger.closest('.project')
+      content.append(project.querySelector('h3').cloneNode(true),project.querySelector('template').content.cloneNode(true))
+    }
+    dialog.showModal()
+    dialog.scrollTop=0
+  }
+}
+select('.close').onclick=()=>dialog.close()
+dialog.onclose=()=>content.replaceChildren()
+dialog.onclick=e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close()}
+function highlight() {
+  const sections=Array.from(document.querySelectorAll('section'))
+  const active=innerHeight+scrollY>=document.body.scrollHeight-3?sections.at(-1):sections.filter(s=>s.getBoundingClientRect().top<=130).pop()||sections[0]
+  for(const item of nav.querySelectorAll('a'))item.classList.toggle('active',item.hash==='#'+active.id)
+}
+window.addEventListener('scroll',highlight,{passive:true})
+highlight()
+const slides=Array.from(document.querySelectorAll('.miniGallery button'))
+let current=0
+function stepAlbum(delta){
+  current=(current+delta+slides.length)%slides.length
+  slides.forEach((slide,index)=>slide.hidden=index!==current)
+  select('#count').textContent=(current+1)+' / '+slides.length
+}
+select('#prev').onclick=()=>stepAlbum(-1)
+select('#next').onclick=()=>stepAlbum(1)
+select('.hobby').addEventListener('keydown',event=>{
+  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+    stepAlbum(event.key==='ArrowRight'?1:-1)
+    if(event.target.closest('.miniGallery'))slides[current].focus()
+  }
+})
+</script></body></html>
